@@ -1,5 +1,6 @@
 from game_data import view_stats
-from game_data import start_game
+from game_data import player_choice
+from game_data import player_stats
 
 
 def show_menu():
@@ -12,10 +13,11 @@ def show_menu():
         choice = input("Choose Your Option [1-3]: ")
         if choice == "1":
             print("Rock!... Paper!... Scissors!... Sayyyy!... Shooot!!!")
-            start_game()
+            player_choice()
         elif choice == "2":
-            view_stats()
+            view_stats(player_stats)
         elif choice == "3":
             break
         else:
             print("invalid")
+            print("\nchoose number 1-3 please")

@@ -1,45 +1,61 @@
 # Code for the rock paper scissors game
+import random
+
+valid_choices = ["rock", "paper", "scissors"]
+player_stats = {"wins": 0, "losses": 0, "ties": 0}
+
+
+def player_choice():
+    player_choice = (
+        input("Choose Rock | Paper | Scissors: ").strip().lower()
+    )  # these methods are for data validation
+    computer_choice = random.choice(valid_choices)
+    while player_choice not in valid_choices:
+        print("Invalid Option: Try again")
+        player_choice = input("Choose Rock | Paper | Scissors: ").strip().lower()
+
+    if player_choice == computer_choice:
+        player_stats["ties"] += 1
+        print("It's a tie")
+    elif player_choice == "rock" and computer_choice == "scissors":
+        player_stats["wins"] += 1
+        print(" Player won!!!")
+    elif player_choice == "paper" and computer_choice == "rock":
+        player_stats["wins"] += 1
+        print(" Player won!!!")
+    elif player_choice == "scissors" and computer_choice == "paper":
+        player_stats["wins"] += 1
+        print(" Player won!!!")
+    else:
+        player_stats["losses"] += 1
+        print("You Lose!!")
 
 
 # code for the stats choice
-import random
 
 
-def calculate_stats(wins, losses, ties):
-    total_games = wins + losses + ties
+def calculate_stats(player_stats):
+    total_games = player_stats["wins"] + player_stats["losses"] + player_stats["ties"]
 
-    if total_games > 0:
-        win_percentage = (wins / total_games) * 100
+    if total_games < 5:
+        print("\nYou must play five games to view stats")
+        return True
     else:
-        win_percentage = 0
-
-    return total_games, win_percentage
-
-
-def view_stats(wins, losses, ties):
-    total_games, win_percentage = calculate_stats(wins, losses, ties)
+        win_percentage = (player_stats["wins"] / total_games) * 100
+        result = win_percentage, total_games
+        return result
 
 
-def start_game(ties, wins, losses):
-    player_choice = input("Choose Rock, Paper  Scissors").strip().lower()
-    VALID_CHOICES = ["rock", "paper", "scissors"]
-    while player_choice not in VALID_CHOICES:
-        print("Invalid Option.")
-        player_choice = input("Choose Rock, Paper  Scissors").strip().lower()
-    computer_choice = random.choice(VALID_CHOICES)
+def view_stats(player_stats):
+    result = calculate_stats(player_stats)
 
-    if player_choice == computer_choice:
-        print("It's a tie")
-        ties += 1
-    elif player_choice == "rock" and computer_choice == "scissors":
-        print(" Player won!!!")
-        wins += 1
-    elif player_choice == "paper" and computer_choice == "rock":
-        print(" Player won!!!")
-        wins += 1
-    elif player_choice == "scissors" and computer_choice == "paper":
-        print(" Player won!!!")
-        wins += 1
+    if result == True:
+        return True
     else:
-        print("You Lose!!")
-        losses += 1
+        win_percentage = result[0]
+        total_games = result[1]
+        print(f"Wins: {player_stats['wins']}")
+        print(f"Ties: {player_stats['ties']}")
+        print(f"Losses: {player_stats['losses']}")
+        print(f"You have played {total_games} games")
+        print(f"Your win rate is {win_percentage}%")
