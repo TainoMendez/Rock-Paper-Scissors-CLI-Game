@@ -7,7 +7,7 @@ player_stats = {"wins": 0, "losses": 0, "ties": 0}
 
 def player_choice():
     player_choice = (
-        input("Choose Rock | Paper | Scissors: ").strip().lower()
+        input("\nChoose Rock | Paper | Scissors: ").strip().lower()
     )  # these methods are for data validation
     computer_choice = random.choice(valid_choices)
     while player_choice not in valid_choices:
@@ -41,7 +41,7 @@ def calculate_stats(player_stats):
         print("\nYou must play five games to view stats")
         return True
     else:
-        win_percentage = (player_stats["wins"] / total_games) * 100
+        win_percentage = round((player_stats["wins"] / total_games) * 100)
         result = win_percentage, total_games
         return result
 
@@ -54,7 +54,7 @@ def view_stats(player_stats):
     else:
         win_percentage = result[0]
         total_games = result[1]
-        print(f"Wins: {player_stats['wins']}")
+        print(f"\nWins: {player_stats['wins']}")
         print(f"Ties: {player_stats['ties']}")
         print(f"Losses: {player_stats['losses']}")
         print(f"You have played {total_games} games")
